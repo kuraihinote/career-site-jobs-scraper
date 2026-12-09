@@ -1,0 +1,9 @@
+{
+  "name": "career-site-jobs-scraper-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "apify-client": "^2.9.0"
+  }
+}
