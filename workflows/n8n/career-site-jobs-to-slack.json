@@ -1,0 +1,111 @@
+{
+  "name": "New Greenhouse, Lever and Ashby jobs to Slack daily",
+  "nodes": [
+    {
+      "parameters": {
+        "height": 340,
+        "width": 700,
+        "color": 5,
+        "content": "## New Greenhouse, Lever and Ashby jobs to Slack daily\n\nGets new jobs from Greenhouse, Lever, Ashby, Workday and 10 more careers sites with the [career-site-jobs-scraper](https://apify.com/viable_crewel/career-site-jobs-scraper) Actor on Apify and posts each one to Slack.\n\n### Setup (about 5 minutes)\n1. Install the Apify node if needed (cloud: search **Apify** in the nodes panel; self-hosted: Settings > Community Nodes > `@apify/n8n-nodes-apify`).\n2. In **Run Apify Actor and get results**, add an *Apify API* credential (free account at apify.com; the token is under Settings > API & Integrations).\n3. Edit **Input JSON** for your own targets. All fields are listed on the Actor page.\n4. Pick your Slack channel in **Post to Slack** and connect your Slack account.\n\nThe Actor is paid per result (see the Actor page for the price); new Apify accounts get free monthly credit."
+      },
+      "id": "d3976fcb-868b-5bcd-91f9-00f7e9f54d56",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "9e840c0d-a379-5392-b9ab-3382024cb100",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "apifyApi",
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorId": "viable_crewel~career-site-jobs-scraper",
+        "actorInputMode": "json",
+        "customBody": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://job-boards.greenhouse.io/airbnb\"\n    },\n    {\n      \"url\": \"https://jobs.lever.co/palantir\"\n    }\n  ],\n  \"searchText\": \"engineer\",\n  \"maxJobsPerCompany\": 100,\n  \"onlyNewJobs\": true\n}"
+      },
+      "id": "a7f52dfd-e338-5037-a02b-2cf548d1b1e7",
+      "name": "Run Apify Actor and get results",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#alerts"
+        },
+        "text": "=New job at {{ $json.company }}: *{{ $json.title }}* ({{ $json.location }})\n{{ $json.url }}",
+        "otherOptions": {}
+      },
+      "id": "436249b1-bd37-54ca-bd63-a1244eb80c82",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor and get results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor and get results": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
