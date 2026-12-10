@@ -42,7 +42,11 @@
         "authentication": "apifyApi",
         "resource": "Actors",
         "operation": "Run actor and get dataset",
-        "actorId": "viable_crewel~career-site-jobs-scraper",
+        "actorId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "jSMShhOGlIgdYOMXe"
+        },
         "actorInputMode": "json",
         "customBody": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://job-boards.greenhouse.io/airbnb\"\n    },\n    {\n      \"url\": \"https://jobs.lever.co/palantir\"\n    }\n  ],\n  \"searchText\": \"engineer\",\n  \"maxJobsPerCompany\": 100,\n  \"onlyNewJobs\": true\n}"
       },
