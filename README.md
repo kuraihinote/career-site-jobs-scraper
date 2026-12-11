@@ -72,7 +72,7 @@ curl -X POST "https://api.apify.com/v2/acts/viable_crewel~career-site-jobs-scrap
 
 | Field | Type | Description |
 |---|---|---|
-| `startUrls` | array | One careers page per company, on any supported platform, mixed freely: Workday (https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite), Greenhouse (http… |
+| `startUrls` | array | One careers page per company, platforms mixed freely: Workday (*.myworkdayjobs.com/Site), Greenhouse (job-boards.greenhouse.io/co), Lever (jobs.lever.co/co), As… |
 | `searchText` | string | Optional, e.g. "data engineer". Workday and SmartRecruiters use their own site search; on the other platforms a job matches when every word appears in its title… |
 | `locationFilter` | array | Optional. Keep only jobs where any location (or the country) contains one of these texts, case-insensitive, e.g. "Remote", "Germany", "London". Multiple values … |
 | `departmentFilter` | array | Optional. Keep only jobs whose department or team contains one of these texts, e.g. "Engineering", "Sales". Multiple values = any of them. Workday career sites … |
